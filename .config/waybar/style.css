@@ -1,0 +1,116 @@
+@import "palette.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+}
+
+window#waybar {
+    background: transparent;
+    color: @ink;
+}
+
+window#waybar.foreground {
+    color: @ink;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    background-color: transparent;
+    color: @ink;
+    border-bottom: 3px solid transparent;
+}
+
+#workspaces button:hover {
+    background: @hover_bg;
+    border-bottom: 3px solid @accent;
+}
+
+#workspaces button.active {
+    background: @selected_bg;
+    border-bottom: 3px solid @accent;
+}
+
+#window {
+    color: @ink;
+    background-color: transparent;
+}
+
+#pulseaudio {
+    padding: 0 7px;
+    margin: 0;
+    color: @ink;
+    background-color: transparent;
+}
+
+#pulseaudio.muted {
+    color: @muted;
+}
+
+#pulseaudio:hover {
+    background-color: @hover_bg;
+    border-radius: 6px;
+}
+#clock {
+    padding: 0 10px;
+    margin: 0;
+    color: @ink;
+    background-color: transparent;
+}
+
+#clock:hover {
+    background-color: @hover_bg;
+    border-radius: 6px;
+}
+#network {
+    padding: 0 8px;
+    margin: 0;
+    color: @ink;
+    background-color: transparent;
+}
+
+#network:hover {
+    background-color: @hover_bg;
+    border-radius: 6px;
+}
+
+#custom-power {
+    margin-right: 18px;
+    padding: 0 20px;
+    color: @ink;
+    background-color: transparent;
+}
+
+#custom-power:hover {
+    background-color: @hover_bg;
+    border-radius: 6px;
+}
+
+#bluetooth {
+    min-width: 34px;
+    padding: 0 8px;
+    margin: 0;
+    color: @ink;
+    background-color: transparent;
+}
+
+#bluetooth:hover {
+    background-color: @hover_bg;
+    border-radius: 6px;
+}
+
+#taskbar button {
+    background: transparent;
+    border-radius: 6px;
+}
+#taskbar button:hover { background: @hover_bg; }
+#taskbar button.active { background: @selected_bg; }
+tooltip {
+    background: @base_bg;
+    color: @ink;
+    border: 1px solid @edge;
+    border-radius: 10px;
+}
+tooltip label { color: @ink; }

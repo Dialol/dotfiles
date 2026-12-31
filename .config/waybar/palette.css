@@ -1,0 +1,10 @@
+/* Waybar and its popovers */
+@define-color base_bg #302329;
+@define-color selected_bg #59404F;
+@define-color hover_bg #493541;
+@define-color field_bg #35273E;
+@define-color edge #654D70;
+@define-color ink #F4EAF5;
+@define-color muted #C9B5CF;
+@define-color lilac #E0C5E8;
+@define-color accent #E4BAFF;

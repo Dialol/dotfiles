@@ -1,0 +1,91 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+
+    "margin": "0px 0px 0px 0px",
+    "spacing": 4,
+    "modules-left": ["hyprland/workspaces", "wlr/taskbar"],
+    "modules-center": [],
+    "modules-right": ["clock", "network", "bluetooth", "pulseaudio", "custom/power"],
+    
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}",
+        "format-icons": {
+            "1": "1",
+            "2": "2", 
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10"
+        }
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 18,
+        "on-click": "activate",
+        "on-click-right": "close"
+    },
+    
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 50
+    },
+
+    "clock": {
+        "on-click": "/usr/bin/python3 -B \"$HOME/.config/waybar/menus/dates.py\"",
+        "format": "{:%d.%m %H:%M}",
+        "tooltip-format": "{:%A, %d %B %Y %H:%M:%S}",
+        "interval": 1
+    },
+    
+    "pulseaudio": {
+        "format": "<span font_family='JetBrainsMono Nerd Font Mono' size='small'>{icon}</span> {volume}%",
+        "format-muted": "<span font_family='JetBrainsMono Nerd Font Mono' size='small'>󰖁</span>",
+        "format-icons": ["", "", ""],
+        "on-click": "/usr/bin/python3 -B \"$HOME/.config/waybar/menus/sound.py\"",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+    },
+
+    "network": {
+        "interface": "wl*",
+        "interval": 5,
+        "format": "󰤮",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-wifi": "{icon}  {signalStrength}%",
+        "format-disabled": "󰤭  Off",
+        "format-disconnected": "󰤮  No Wi-Fi",
+        "tooltip-format-wifi": "{essid}\nSignal: {signalStrength}%\nLeft: Wi-Fi menu · Right: Network Settings",
+        "tooltip-format-disabled": "Wi-Fi is off · Click to open",
+        "tooltip-format-disconnected": "Choose a network",
+        "on-click": "/usr/bin/python3 -B \"$HOME/.config/waybar/menus/wifi.py\"",
+        "on-click-right": "/usr/bin/python3 -B \"$HOME/.config/waybar/menus/wifi.py\" settings"
+    },
+    "custom/power": {
+        "format": "⏻", 
+        "tooltip-format": "Power Menu",
+        "on-click": "/usr/bin/python3 -B \"$HOME/.config/waybar/menus/power.py\""
+    },
+    "bluetooth": {
+        "format": "",
+        "format-on": "",
+        "format-connected": "󰂱 {num_connections}",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-no-controller": "󰂲",
+        "tooltip-format": "Bluetooth: {status}\nLeft: Devices · Right: Settings",
+        "tooltip-format-connected": "Bluetooth · {num_connections} connected\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "/usr/bin/python3 -B \"$HOME/.config/waybar/menus/bluetooth.py\"",
+        "on-click-right": "/usr/bin/python3 -B \"$HOME/.config/waybar/menus/bluetooth.py\" settings"
+    }
+}

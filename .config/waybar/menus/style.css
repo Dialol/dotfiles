@@ -1,0 +1,108 @@
+@import "../palette.css";
+
+* {
+    font-family: "Inter", "Cantarell", sans-serif;
+    font-size: 14px;
+    color: @ink;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+window#wifi-overlay, #wifi-overlay > overlay,
+window#bluetooth-overlay, #bluetooth-overlay > overlay, scrolledwindow, viewport {
+    background: transparent;
+    border: none;
+}
+.card {
+    padding: 14px;
+    background: @base_bg;
+    border: 1px solid @edge;
+    border-radius: 18px;
+    box-shadow: 0 5px 14px rgba(13, 6, 18, 0.32);
+}
+.heading { margin: 2px 6px 6px; }
+.title { font-size: 19px; font-weight: bold; }
+.subtitle { font-size: 13px; font-weight: bold; color: @lilac; margin-left: 7px; }
+.small { font-size: 11px; color: @muted; }
+.hint, .notice { margin: 5px 7px; color: @muted; }
+.notice { color: #ffcedd; }
+separator { background: rgba(224, 197, 232, 0.22); min-height: 1px; margin: 1px 5px; }
+button, entry, switch, switch slider, check {
+    background-image: none;
+    box-shadow: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+button {
+    padding: 7px 12px;
+    min-height: 23px;
+    background: @hover_bg;
+}
+button.network, button.tool, button.settings {
+    background: transparent;
+    padding: 7px 9px;
+}
+button.tool { min-width: 22px; min-height: 22px; padding: 5px; }
+button image, entry image, button.settings label { color: @lilac; }
+button.current { background: @selected_bg; padding: 10px; }
+button.current label { font-weight: bold; color: #FFFFFF; }
+button.current image { color: #ead1ff; }
+button:hover { background: @selected_bg; }
+button.current:hover { background: #684C5B; }
+button:active { background: @selected_bg; }
+button:focus { border-color: @lilac; }
+button.primary { background: @accent; }
+button.primary:hover { background: @lilac; }
+button.primary label { color: @base_bg; font-weight: bold; }
+button.danger label { color: #ffb7c8; }
+button.settings { padding: 5px; }
+entry { padding: 5px 9px; background: @field_bg; border-color: @edge; }
+entry:focus { border-color: @accent; }
+entry selection { background: @selected_bg; }
+checkbutton { margin: 5px; }
+check { background: @selected_bg; border-radius: 5px; margin-right: 5px; }
+check:checked { background: #895D78; }
+switch { min-width: 40px; min-height: 22px; border-radius: 15px; background: #715663; }
+switch:checked { background: #AB7795; }
+switch slider { min-width: 18px; min-height: 18px; margin: 2px; border: 0; border-radius: 50%; background: #fff6ff; }
+switch image { color: transparent; }
+scrollbar, scrollbar trough { background: transparent; }
+scrollbar slider { background: #AF8FA2; min-width: 4px; border-radius: 5px; }
+
+.group {
+    padding: 11px 12px;
+    background: #402F38;
+    border-radius: 12px;
+}
+.key { color: @lilac; font-size: 13px; }
+.value { font-size: 13px; }
+button.choice { padding: 2px 9px; min-width: 46px; }
+button.choice label { color: @lilac; font-size: 13px; font-weight: bold; }
+button:disabled, .group:disabled { opacity: 0.55; }
+
+/* Sound and power */
+window#panel-overlay, #panel-overlay > overlay { background: transparent; }
+.level { font-weight: bold; color: @lilac; }
+scale { padding: 6px 8px; }
+scale trough, scale highlight { min-height: 6px; border: 0; border-radius: 6px; box-shadow: none; }
+scale trough { background: #775B6C; }
+scale highlight { background: @accent; }
+scale slider {
+    background: #fff4ff;
+    border-radius: 50%;
+    min-width: 16px;
+    min-height: 16px;
+    margin: -5px;
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+button.destructive { background: rgba(233, 138, 162, 0.10); }
+button.destructive:hover { background: rgba(233, 138, 162, 0.22); }
+button.destructive label, button.destructive image { color: #ffbfce; }
+
+/* Calendar */
+.month-title { font-size: 17px; font-weight: bold; margin-left: 5px; }
+.weekday { font-size: 12px; font-weight: bold; color: @muted; padding-bottom: 5px; }
+.date-cell { min-height: 28px; border-radius: 9px; }
+.weekend { color: @lilac; }
+.date-cell.outside { color: #AE97A5; }
+.date-cell.today { background: @accent; color: @base_bg; font-weight: bold; }
