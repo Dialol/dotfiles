@@ -11,7 +11,13 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="alanpeabody"
 
 if [[ -z $DISPLAY ]] && [[ $(tty) = /dev/tty1 ]]; then
-    exec start-hyprland 
+    # Resolve the Intel iGPU at login because DRM card numbers can change.
+    igpu=$(readlink -e /dev/dri/by-path/pci-0000:00:02.0-card)
+    if [[ -c $igpu ]] && grep -qx 0x8086 /sys/class/drm/${igpu:t}/device/vendor &&
+       grep -qsx connected /sys/class/drm/${igpu:t}-*/status(N) /dev/null; then
+        export AQ_DRM_DEVICES=$igpu
+    fi
+    exec start-hyprland
 fi
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load

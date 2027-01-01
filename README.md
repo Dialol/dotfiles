@@ -4,7 +4,7 @@ A two-monitor Wayland desktop with a Rofi launcher, custom Waybar menus, Kitty, 
 
 [Install](#installation) · [Restore one app](#restore-one-app) · [Desktop](#desktop) · [Rofi](#rofi) · [Waybar](#waybar) · [Kitty and Zsh](#kitty-and-zsh) · [tmux](#tmux) · [Neovim](#neovim) · [Thunar](#thunar) · [Zathura](#zathura) · [btop](#btop) · [Troubleshooting](#troubleshooting)
 
-> **Compatibility** — The desktop was captured on Hyprland **0.54.3** and Neovim **0.12.1**. The saved [hyprland.conf](.config/hypr/hyprland.conf) uses Hyprlang. [Hyprland 0.55 introduced Lua](https://wiki.hypr.land/0.55.0/configuring/start/) and deprecated this format. On a Lua setup, keep your current compositor configuration and use the individual app instructions below. Renaming a .conf file to .lua will not convert it.
+> **Compatibility** — The [Lua configuration](.config/hypr/hyprland.lua) targets Hyprland **0.57.2**. The original [hyprland.conf](.config/hypr/hyprland.conf) is retained for **0.54.3**. The editor configuration targets Neovim **0.13.0**. See [VERSIONS.md](VERSIONS.md) for the current snapshot and [arch-packages.txt](arch-packages.txt) for the complete package inventory.
 
 ## Installation
 
@@ -20,7 +20,7 @@ git clone https://github.com/Dialol/dotfiles.git "$HOME/dotfiles-arch"
 cd "$HOME/dotfiles-arch"
 ```
 
-Run the remaining commands from the directory containing this README. Review the shell scripts before installing. [VERSIONS.md](VERSIONS.md) lists the versions found on the original machine.
+Run the remaining commands from the directory containing this README. Review the shell scripts before installing. [VERSIONS.md](VERSIONS.md) records installed versions. The commands below include optional desktop integrations.
 
 ### 2. Choose the components
 
@@ -30,7 +30,7 @@ On a fresh system, install the groups you need. The first command performs a ful
 
 ```bash
 sudo pacman -Syu --needed git rsync zsh tmux kitty btop wl-clipboard \
-  ttf-jetbrains-mono ttf-jetbrains-mono-nerd ttf-inconsolata \
+  ttf-jetbrains-mono ttf-jetbrains-mono-nerd \
   thunar exo gvfs tumbler zathura zathura-pdf-mupdf
 ```
 
@@ -52,6 +52,7 @@ sudo pacman -S --needed neovim lazygit base-devel ripgrep fd curl wget \
   unzip zip tar gzip tree-sitter-cli nodejs npm go python git zsh wl-clipboard
 ```
 
+- **Telegram** — Install `telegram-desktop` for `Super + T`.
 - **Browser** — The desktop shortcut and `chrome` alias expect `google-chrome-stable`. To use Chromium, install `chromium` and change the executable in both the Hyprland binding and the alias in your home directory.
 - **Screen lock** — Configure and test hyprlock or swaylock separately to enable the lock button. The sleep action does not lock the screen.
 - **Audio** — The sound menu uses `pactl`. Review any proposed replacement of an existing PulseAudio setup before confirming.
@@ -76,7 +77,7 @@ sudo systemctl enable --now bluetooth.service
 
 ### 4. Preview and copy the full desktop
 
-Use this route only with a compatible Hyprland setup. For an existing desktop or a Lua configuration, skip to [Restore one app](#restore-one-app). Close apps that save preferences on exit. Work from a TTY outside the graphical session so Hyprland cannot reload a partially copied configuration.
+Use this route for the full desktop. To keep an existing desktop, skip to [Restore one app](#restore-one-app). Close apps that save preferences on exit. Work from a TTY outside the graphical session so Hyprland cannot reload a partially copied configuration.
 
 The following Bash function selects the home files listed in [.gitignore](.gitignore). Run it and the preview in the same shell you will use for installation. Review the proposed changes and check for symlinks in existing targets.
 
@@ -107,15 +108,17 @@ If an archive lost the executable bit, restore it with `chmod u+x ~/.config/rofi
 
 ### 5. Adapt the desktop before login
 
-Edit `~/.config/hypr/hyprland.conf` in your home directory. The saved profile expects two specific outputs. If the names or modes differ, replace **both** monitor lines with this fallback and comment out the initial `hyprctl --batch` line that names the old outputs.
+Review `~/.config/hypr/monitors.lua` in your home directory. Adjust the two output names and modes to match your hardware. Other outputs use their preferred mode at scale 1. The initial workspace placement runs only when both named monitors are present. Validate the installed configuration before starting a new session.
 
-```ini
-monitor = ,preferred,auto,1
+```bash
+Hyprland --verify-config
 ```
 
 Check the Chrome executable and the keyboard layouts. If your session has no graphical authentication agent, start one such as hyprpolkitagent for privileged desktop actions. The saved config does not start one explicitly.
 
 The copied .zshrc runs `exec start-hyprland` when Zsh starts on tty1 with no DISPLAY. Comment out that block before changing shells if you use a display manager or want manual startup. Test the session first from another local TTY.
+
+**GPU selection** — The tty1 login block resolves the Intel GPU at PCI address `0000:00:02.0` on each login. When it has a connected display, [AQ_DRM_DEVICES](https://wiki.hypr.land/0.57.0/configuring/extra/multi-gpu/) limits Hyprland to that GPU. Other applications can still use NVIDIA. Connect both monitors to the motherboard for this setup. Outputs wired to NVIDIA will be unavailable while Intel alone is selected. If Intel is absent or has no connected display, Hyprland uses its normal device selection. Starting Hyprland manually from another TTY bypasses this setting.
 
 ```bash
 start-hyprland
@@ -171,13 +174,24 @@ backup=$(mktemp -d "$HOME/nvim-backup.XXXXXXXX") &&
 
 ## Desktop
 
-[hyprland.conf](.config/hypr/hyprland.conf) starts swaybg and Waybar. DP-1 starts on the left at 2560×1440, 179.88 Hz and HDMI-A-1 on the right at 2560×1440, 60 Hz. Both use scale 1. Workspaces 1 and 2 start on the left and right respectively. They can move between monitors.
+[hyprland.lua](.config/hypr/hyprland.lua) loads five modules from the same directory.
+
+| Module | Settings |
+| --- | --- |
+| [monitors.lua](.config/hypr/monitors.lua) | Output modes, positions and initial workspaces |
+| [input.lua](.config/hypr/input.lua) | Keyboard layouts and focus following the pointer |
+| [appearance.lua](.config/hypr/appearance.lua) | Cursor, gaps, corner radius and Chrome opacity |
+| [bindings.lua](.config/hypr/bindings.lua) | Keyboard and mouse shortcuts |
+| [autostart.lua](.config/hypr/autostart.lua) | Wallpaper and Waybar at session start |
+
+DP-1 starts on the left at 2560×1440, 179.88 Hz and HDMI-A-1 on the right at 2560×1440, 60 Hz. Both use scale 1. Workspaces 1 and 2 start on the left and right respectively. They can move between monitors.
 
 | Shortcut | Action |
 | --- | --- |
 | Super + Enter / Q | Open Kitty / close the focused window |
 | Super + Space | Toggle the Rofi app launcher. Type to filter, Enter to launch, Esc to cancel |
 | Super + C / E | Open Google Chrome Stable / Thunar |
+| Super + T | Open Telegram Desktop (`/usr/bin/Telegram`) |
 | Super + X / F | Open the power menu / toggle fullscreen |
 | Super + H, J, K, L or arrows | Focus left, down, up or right |
 | Super + left / right drag | Move / resize a window |
@@ -187,7 +201,7 @@ backup=$(mktemp -d "$HOME/nvim-backup.XXXXXXXX") &&
 
 ### Keyboard layouts
 
-Hyprland switches between US and Russian with `Alt+Space` using `grp:alt_space_toggle`. The launcher uses `Super+Space`. The legacy swaykbdd autostart entry is for Sway and is unnecessary for these shortcuts.
+Hyprland switches between US and Russian with `Alt+Space` using `grp:alt_space_toggle`. The launcher uses `Super+Space`. Neither shortcut needs a keyboard helper.
 
 ## Rofi
 
@@ -349,6 +363,7 @@ These are plugin defaults. Backspace is a local override. The tree tracks the fo
 | `Tab` / `Shift+Tab` | Next / previous buffer |
 | `Space b n` / `Space b p` | Next / previous buffer |
 | `Space x` or `Space b d` | Close the current buffer |
+| Click a buffer tab / click its `×` | Select / close a buffer. A dot marks unsaved changes |
 
 ### Editing and completion
 
@@ -367,8 +382,8 @@ These are plugin defaults. Backspace is a local override. The tree tracks the fo
 
 | Keys | Action |
 | --- | --- |
-| `K` / `gd` / `Space c a` | Show documentation / go to definition / show code actions with Lspsaga |
-| `Space l K` / `Space l g d` / `Space l A` | Use Neovim's built-in hover / definition / code actions |
+| `K` / `gd` / `Space c a` | Show LSP documentation / go to definition / choose a code action with mini.pick |
+| `Space l K` / `Space l g d` / `Space l A` | Alternate keys for the same built-in LSP actions |
 | `Space l g t` / `Space l g i` / `Space l g r` | Go to type definition / implementation / references |
 | `Space l r n` | Rename a symbol |
 | `Space Ctrl+s` | Show signature help |
@@ -381,7 +396,7 @@ These are plugin defaults. Backspace is a local override. The tree tracks the fo
 Press `Space g g` to open LazyGit in a floating terminal for the current file's repository.
 In NvimTree the selected path determines the repository. In an empty buffer the working directory is used.
 Save edits first so Git can see them. Press `?` for help or `q` to quit LazyGit.
-The regular terminal remains on `Ctrl+\`. No custom LazyGit theme is required.
+Press `Ctrl+\` in the shell or LazyGit to hide its window and keep the process running. Use `Ctrl+\` from the editor to reopen the shell or `Space g g` to reopen LazyGit for the same worktree.
 
 | Keys | Action |
 | --- | --- |
@@ -436,6 +451,16 @@ These mappings are available in buffers attached to Gitsigns.
 
 ## Thunar
 
+[GTK 3 styles](.config/gtk-3.0/gtk.css) match Thunar windows only. The file pane uses the Waybar palette, with darker shortcuts and lilac accents. If you already have a custom gtk.css, merge these rules before installing so your existing styles survive. Restart the Thunar process to pick up CSS changes.
+
+Files and the location bar use JetBrainsMono Nerd Font at 15 px. The sidebar uses 16 px. Thunar stores icon sizes separately in Xfconf. Run these commands in your desktop session to set 32 px icons in the detailed list and both sidebar modes without importing navigation history.
+
+```bash
+xfconf-query -c thunar -p /last-details-view-zoom-level -n -t string -s THUNAR_ZOOM_LEVEL_50_PERCENT
+xfconf-query -c thunar -p /shortcuts-icon-size -n -t string -s THUNAR_ICON_SIZE_32
+xfconf-query -c thunar -p /tree-icon-size -n -t string -s THUNAR_ICON_SIZE_32
+```
+
 [accels.scm](.config/Thunar/accels.scm) records the standard shortcuts as comments. [Open Terminal Here](.config/Thunar/uca.xml) is a custom context menu action. It runs exo-open with the selected directory and uses the preferred terminal emulator.
 
 | Default keys | Action |
@@ -448,8 +473,14 @@ These mappings are available in buffers attached to Gitsigns.
 
 ## Zathura
 
+New documents open in one column, fitted to the window. Previously viewed documents may restore a saved zoom and layout. Press `1` to fit a full page again. Reading mode uses pale lilac text on a dark brown page. Press Ctrl+R to view original colors.
+
 | [Configured keys](.config/zathura/zathurarc) | Action |
 | --- | --- |
+| Ctrl+R | Toggle document recoloring (default) |
+| 1 / 2 | Fit one page / a two-page spread, including in fullscreen |
+| w | Toggle strict single-page mode. Return to grid mode before using 2 |
+| a / s | Fit the whole page / fit to width (defaults) |
 | f / o | Toggle fullscreen / document index |
 | Up / Down | Scroll up / down |
 | Left / Right | Previous / next page |

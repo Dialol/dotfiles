@@ -46,6 +46,10 @@ end
 -- Neovim UI
 -- =========================================================
 
+hl('TabLine',     { fg = c.lightblue, bg = c.none })
+hl('TabLineSel',  { fg = c.purple, bg = c.none, bold = true })
+hl('TabLineFill', { bg = c.none })
+
 hl('Normal',       { fg = c.foreground, bg = c.none })
 hl('NormalNC',     { fg = c.foreground, bg = c.none })
 hl('NormalFloat',  { fg = c.foreground, bg = c.none })

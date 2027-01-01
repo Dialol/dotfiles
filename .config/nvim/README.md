@@ -1,6 +1,6 @@
 # Neovim for Arch Linux
 
-A Lua configuration for Neovim 0.12.1 with a custom dark theme, a project dashboard, Telescope search, LSP completion and formatting on save.
+A Lua configuration for Neovim 0.13.0 with a custom dark theme, a project dashboard, Telescope search, LSP completion and formatting on save.
 
 [Setup](#setup) · [Languages](#languages) · [Keybindings](#keybindings) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
@@ -84,6 +84,7 @@ Home and root searches include hidden and ignored files but skip `.git`, `.cache
 | `Tab` / `Shift+Tab` | Next / previous buffer |
 | `Space b n` / `Space b p` | Next / previous buffer |
 | `Space x` or `Space b d` | Close the current buffer |
+| Click a buffer tab / click its `×` | Select / close a buffer. A dot marks unsaved changes |
 
 ### Editing and completion
 
@@ -102,11 +103,11 @@ Home and root searches include hidden and ignored files but skip `.git`, `.cache
 
 | Keys | Action |
 | --- | --- |
-| `K` / `gd` / `Space c a` | Show documentation / go to definition / show code actions with Lspsaga |
-| `Space l K` / `Space l g d` / `Space l A` | Use Neovim's built-in hover / definition / code actions |
+| `K` / `gd` / `Space c a` | Show LSP documentation / go to definition / choose a code action with mini.pick |
+| `Space l K` / `Space l g d` / `Space l A` | Alternate keys for the same built-in LSP actions |
 | `Space l g t` / `Space l g i` / `Space l g r` | Go to type definition / implementation / references |
 | `Space l r n` | Rename a symbol |
-| `Space l Ctrl+s` | Show signature help |
+| `Space Ctrl+s` | Show signature help |
 | `Space l F` | Format the buffer, falling back to LSP for unlisted filetypes |
 | `Space l e` / `Space l q` | Show diagnostic details / open the diagnostic list |
 | `Space l d` / `Space l D` | Jump to the previous / next diagnostic |
@@ -116,7 +117,7 @@ Home and root searches include hidden and ignored files but skip `.git`, `.cache
 Press `Space g g` to open LazyGit in a floating terminal for the current file's repository.
 In NvimTree the selected path determines the repository. In an empty buffer the working directory is used.
 Save edits first so Git can see them. Press `?` for help or `q` to quit LazyGit.
-The regular terminal remains on `Ctrl+\`. No custom LazyGit theme is required.
+Press `Ctrl+\` in the shell or LazyGit to hide its window and keep the process running. Use `Ctrl+\` from the editor to reopen the shell or `Space g g` to reopen LazyGit for the same worktree.
 
 | Keys | Action |
 | --- | --- |
@@ -157,11 +158,14 @@ These mappings are available in buffers attached to Gitsigns.
 | `lua/core/mappings.lua` | Global, dashboard and plugin shortcuts |
 | `lua/core/formatting.lua` | Formatter commands and save behavior |
 | `lua/plugins/mason.lua` | Language servers and standalone tools to install |
-| `lua/plugins/lsp.lua` | Pyright, diagnostics and LSP attachment |
+| `lua/plugins/lsp.lua` | Pyright, Ruff, YAML, code action picker and LSP attachment |
+| `lua/plugins/buffline.lua` | Clickable buffer tabs and unsaved change markers |
+| `lua/plugins/toggleterm.lua` | Built-in terminal and per-worktree LazyGit sessions |
 | `lua/plugins/treesitter.lua` | Parser list and highlighting |
 
 ## Troubleshooting
 
+- **Telescope** — The captured Plenary revision can trigger a `vim.F.if_nil` warning on Neovim 0.13 after opening a picker. Check the first file in each traceback with `:checkhealth vim.deprecated`.
 - **Missing suggestions** — Open a source file, enter Insert mode once, then check `:CmpStatus` and `:checkhealth vim.lsp`.
 - **Missing server or formatter** — Check `:Mason` and `:MasonLog`. For Go, check `:echo executable('gofmt')`. A result of `1` means Neovim can find it.
 - **Unexpected highlighting** — Check `:set filetype?`, `:checkhealth nvim-treesitter` and `:TSLog`.

@@ -1,7 +1,11 @@
 local M = {}
 
 local function map(mode, lhs, rhs, desc, buffer)
-  vim.keymap.set(mode, lhs, rhs, { silent = true, desc = desc, buffer = buffer })
+  vim.keymap.set(mode, lhs, rhs, { silent = true, desc = desc, buf = buffer })
+end
+
+local function hover()
+  vim.lsp.buf.hover({ border = 'rounded', max_width = 88, max_height = 24 })
 end
 
 -- Load global mappings after plugin setup.
@@ -64,7 +68,7 @@ function M.setup()
   -- LSP and diagnostics
   local lsp = vim.lsp.buf
   map('n', '<leader>lrn', lsp.rename, 'Rename Symbol')
-  map('n', '<leader>lK', lsp.hover, 'Hover')
+  map('n', '<leader>lK', hover, 'Hover')
   map('n', '<leader>lgd', lsp.definition, 'Go to Definition')
   map('n', '<leader>lgt', lsp.type_definition, 'Go to Type Definition')
   map('n', '<leader>lgi', lsp.implementation, 'Go to Implementation')
@@ -128,10 +132,10 @@ function M.telescope()
   map('n', '<leader>fh', builtin.help_tags, 'Help Tags')
 end
 
-function M.lspsaga(bufnr)
-  map('n', '<leader>ca', '<cmd>Lspsaga code_action<CR>', 'LSP Code Action', bufnr)
-  map('n', 'K', '<cmd>Lspsaga hover_doc<CR>', 'LSP Hover Doc', bufnr)
-  map('n', 'gd', '<cmd>Lspsaga goto_definition<CR>', 'LSP Goto Definition', bufnr)
+function M.lsp(bufnr)
+  map('n', '<leader>ca', vim.lsp.buf.code_action, 'LSP Code Actions', bufnr)
+  map('n', 'K', hover, 'LSP Documentation', bufnr)
+  map('n', 'gd', vim.lsp.buf.definition, 'LSP Go to Definition', bufnr)
 end
 
 function M.nvimtree(bufnr)
@@ -146,7 +150,7 @@ function M.lazygit(open)
   map('n', '<leader>gg', open, 'Open LazyGit')
 end
 
-function M.toggleterm(open)
+function M.terminal(open)
   map('n', terminal_key, open, 'Toggle Terminal')
   map('i', terminal_key, function()
     vim.cmd.stopinsert()
@@ -154,8 +158,8 @@ function M.toggleterm(open)
   end, 'Toggle Terminal')
 end
 
-function M.terminal_open(term)
-  map('t', terminal_key, '<cmd>ToggleTerm<CR>', 'Toggle Terminal', term.bufnr)
+function M.terminal_open(buf, toggle)
+  map('t', terminal_key, toggle, 'Toggle Terminal', buf)
 end
 
 -- Register Git mappings only in buffers attached to Gitsigns.

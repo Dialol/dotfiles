@@ -1,3 +1,17 @@
+-- Match Pyright's position encoding when both servers attach to Python.
+vim.lsp.config('ruff', {
+  capabilities = { general = { positionEncodings = { 'utf-16' } } },
+  init_options = { settings = { logLevel = 'warn' } },
+})
+
+-- Recognize Go templates supported by gopls.
+vim.filetype.add({ extension = { gotmpl = 'gotmpl' } })
+
+-- GitLab and Helm files use plain YAML here. Compose has its own filetype.
+vim.lsp.config('yamlls', {
+  filetypes = { 'yaml', 'yaml.docker-compose' },
+})
+
 -- Use the Python interpreter from the project virtual environment.
 vim.lsp.config("pyright", {
     
@@ -29,6 +43,24 @@ vim.lsp.config("pyright", {
 })
 
 
+-- Use the existing mini.nvim picker only for LSP code actions.
+local default_select = vim.ui.select
+local pick = require('mini.pick')
+pick.setup()
+vim.ui.select = function(items, opts, on_choice)
+  if not opts or opts.kind ~= 'codeaction' then
+    return default_select(items, opts, on_choice)
+  end
+
+  return pick.ui_select(items, opts, on_choice, {
+    window = { config = {
+      relative = 'cursor', anchor = 'NW', row = 1, col = 0,
+      border = 'rounded', width = math.min(72, vim.o.columns - 2),
+      height = math.min(#items, 10),
+    } },
+  })
+end
+
 local highlight_group = vim.api.nvim_create_augroup("lsp_document_highlight", {
   clear = true,
 })
@@ -41,7 +73,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return
     end
 
-    require('core.mappings').lspsaga(bufnr)
+    require('core.mappings').lsp(bufnr)
 
     -- Pyright may attach after the first InsertEnter event.
     if client:supports_method("textDocument/completion", bufnr) then
@@ -64,19 +96,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
     if client:supports_method("textDocument/documentHighlight", bufnr) then
       vim.api.nvim_clear_autocmds({
         group = highlight_group,
-        buffer = bufnr,
+        buf = bufnr,
       })
 
       vim.api.nvim_create_autocmd("CursorHold", {
         group = highlight_group,
-        buffer = bufnr,
+        buf = bufnr,
         callback = vim.lsp.buf.document_highlight,
         desc = "Highlight References",
       })
 
       vim.api.nvim_create_autocmd("CursorMoved", {
         group = highlight_group,
-        buffer = bufnr,
+        buf = bufnr,
         callback = vim.lsp.buf.clear_references,
         desc = "Clear References",
       })

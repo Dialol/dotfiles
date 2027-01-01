@@ -1,80 +1,63 @@
-### Settings from original zathurarc ###
-set adjust-open "width"
-set pages-per-row 2
-set scroll-page-aware "false"
-set smooth-scroll "false"
+# Reading layout
+set adjust-open best-fit
+set pages-per-row 1
+set first-page-column 1
+# A grid with one column allows switching to a spread without toggling modes.
+set single-page-mode false
+set scroll-page-aware false
 set scroll-full-overlap 0.0
-set scroll-step 100
+set scroll-step 50
 set zoom-min 10
 set zoom-max 1000
 set guioptions ""
-set font "inconsolata 15"
-set render-loading "false"
-set scroll-step 50
+set font "JetBrainsMono Nerd Font 11"
+set render-loading false
+set selection-clipboard clipboard
+
+# Opaque pages and a darker gutter. Ctrl+R toggles original document colors.
+set default-bg "#21191E"
+set default-fg "#F4EAF5"
+set recolor true
+set recolor-keephue true
+set recolor-reverse-video true
+set recolor-lightcolor "#24201F"
+set recolor-darkcolor "#E0C5E8"
+set render-loading-bg "#24201F"
+set render-loading-fg "#C9B5CF"
+
+# Search results and text selection
+set highlight-color "rgba(224,197,232,0.28)"
+set highlight-active-color "rgba(228,186,255,0.52)"
+set highlight-fg "#21191E"
+
+# Contents and command completion
+set index-bg "#302329"
+set index-fg "#F4EAF5"
+set index-active-bg "#59404F"
+set index-active-fg "#E4BAFF"
+set completion-bg "#302329"
+set completion-fg "#F4EAF5"
+set completion-group-bg "#493541"
+set completion-group-fg "#E0C5E8"
+set completion-highlight-bg "#59404F"
+set completion-highlight-fg "#F4EAF5"
+
+# Input, status and messages
+set inputbar-bg "#35273E"
+set inputbar-fg "#F4EAF5"
+set statusbar-bg "#302329"
+set statusbar-fg "#C9B5CF"
+set notification-bg "#35273E"
+set notification-fg "#F4EAF5"
+set notification-warning-bg "#493541"
+set notification-warning-fg "#E0C5E8"
+set notification-error-bg "#59404F"
+set notification-error-fg "#FFCEDD"
+
+# Shortcuts
 unmap f
 map f toggle_fullscreen
 map [fullscreen] f toggle_fullscreen
-set selection-clipboard clipboard
-
-### zathura-pywal ###
-# Allow recolor
-set recolor 'true'
-
-# Don't allow original hue when recoloring
-set recolor-keephue 'false'
-
-# Don't keep original image colors while recoloring
-set recolor-reverse-video 'false'
-
-# Command line completion entries
-set completion-fg '#c5c2c6'
-set completion-bg '#180c1e'
-
-# Command line completion group elements
-set completion-group-fg '#774333'
-set completion-group-bg '#180c1e'
-
-# Current command line completion element
-set completion-highlight-fg '#180c1e'
-set completion-highlight-bg '#c5c2c6'
-
-# Default foreground/background color
-set default-bg rgba(24,12,30,0.5)
-
-# Input bar
-set inputbar-fg '#c5c2c6'
-set inputbar-bg '#180c1e'
-
-# Notification
-set notification-fg '#c5c2c6'
-set notification-bg '#180c1e'
-
-# Status bar
-set statusbar-fg '#c5c2c6'
-set statusbar-bg '#180c1e'
-
-# Highlighting parts of the document (e.g. show search results)
-set highlight-color '#774333'
-set highlight-active-color '#774333'
-
-# Represent light/dark colors in recoloring mode
-set recolor-lightcolor rgba(0,0,0,0)
-set recolor-darkcolor '#c5c2c6'
-
-# 'Loading...' text
-set render-loading-fg '#c5c2c6'
-set render-loading-bg '#180c1e'
-
-# Index mode
-set index-fg '#c5c2c6'
-set index-bg '#180c1e'
-set first-page-column 2
-
-# Selected element in index mode
-set index-active-fg '#180c1e'
-set index-active-bg '#c5c2c6'
-
-# Key mappings
 map o toggle_index
 map <Up> scroll up
 map <Down> scroll down
@@ -86,9 +69,10 @@ map = zoom in
 map 0 zoom 100
 map <F1> set "pages-per-row 1"
 map <F2> set "pages-per-row 2"
-
-# Selection colors
-set selection-foreground-color "#FFFFFF"
-set selection-background-color "#FF0000"
-
-
+map 1 feedkeys "<F1>a"
+map 2 feedkeys "<F2>a"
+map [fullscreen] <F1> set "pages-per-row 1"
+map [fullscreen] <F2> set "pages-per-row 2"
+map [fullscreen] a adjust_window best-fit
+map [fullscreen] 1 feedkeys "<F1>a"
+map [fullscreen] 2 feedkeys "<F2>a"

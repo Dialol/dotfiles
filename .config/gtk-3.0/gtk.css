@@ -1,0 +1,165 @@
+/* Keep these overrides local to Thunar's main windows. */
+.thunar,
+.thunar .standard-view .view,
+.thunar entry {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+}
+.thunar .standard-view .view,
+.thunar entry,
+.thunar .path-bar button {
+    font-size: 15px;
+}
+.thunar .standard-view treeview { -GtkTreeView-vertical-separator: 6; }
+
+.thunar,
+.thunar headerbar,
+.thunar menubar,
+.thunar toolbar,
+.thunar notebook,
+.thunar notebook > header,
+.thunar statusbar {
+    background: #302329;
+    color: #F4EAF5;
+    border-color: #493541;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+.thunar toolbar { padding: 5px 8px; }
+.thunar menubar > menuitem { padding: 5px 9px; }
+.thunar statusbar { color: #C9B5CF; padding: 3px 8px; }
+
+/* Menubar dropdowns, nested menus and toolbar popovers. */
+.thunar window.popup,
+.thunar menu,
+.thunar popover,
+.thunar popover > contents {
+    background: #302329;
+    color: #F4EAF5;
+    border-color: #654D70;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+.thunar menu,
+.thunar popover {
+    padding: 5px;
+    border: 1px solid #654D70;
+    border-radius: 9px;
+}
+.thunar menu menuitem,
+.thunar popover modelbutton {
+    background: transparent;
+    color: #F4EAF5;
+    font: 14px "JetBrainsMono Nerd Font", monospace;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+.thunar menu menuitem:hover,
+.thunar popover modelbutton:hover,
+.thunar menubar > menuitem:active {
+    background: #59404F;
+    color: #FFFFFF;
+}
+.thunar menu menuitem accelerator,
+.thunar menu menuitem arrow { color: #E0C5E8; }
+.thunar menu menuitem:disabled,
+.thunar menu menuitem:disabled label,
+.thunar menu menuitem:disabled accelerator,
+.thunar popover modelbutton:disabled { color: #A892A6; }
+.thunar menu separator,
+.thunar popover separator {
+    background: #654D70;
+    min-height: 1px;
+    margin: 4px 8px;
+}
+
+.thunar button,
+.thunar notebook > header tab {
+    background: transparent;
+    color: #E0C5E8;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+.thunar notebook > header tab { padding: 4px 10px; }
+.thunar button:disabled { color: #927F91; }
+.thunar button:hover,
+.thunar menubar > menuitem:hover,
+.thunar notebook > header tab:hover {
+    background: #493541;
+    color: #F4EAF5;
+}
+
+.thunar button:checked,
+.thunar button:active,
+.thunar notebook > header tab:checked {
+    background: #59404F;
+    color: #F4EAF5;
+    border-color: #654D70;
+}
+
+.thunar entry {
+    background: #35273E;
+    color: #F4EAF5;
+    caret-color: #E4BAFF;
+    border: 1px solid #654D70;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 4px 8px;
+}
+.thunar entry:focus { border-color: #E4BAFF; }
+
+.thunar .standard-view,
+.thunar .view,
+.thunar .preview-pane {
+    background-color: #302329;
+    color: #F4EAF5;
+    border-color: #493541;
+}
+
+.thunar .sidebar,
+.thunar .sidebar .view,
+.thunar .shortcuts-pane,
+.thunar .shortcuts-pane treeview {
+    background-color: #251B21;
+    color: #F4EAF5;
+}
+.thunar .sidebar .view,
+.thunar .sidebar treeview,
+.thunar .shortcuts-pane treeview {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 16px;
+    -GtkTreeView-vertical-separator: 10;
+}
+.thunar treeview header button {
+    background: #382932;
+    color: #C9B5CF;
+    border-radius: 0;
+    padding: 5px 8px;
+}
+.thunar treeview.view:hover,
+.thunar iconview.view:hover { background-color: #493541; }
+.thunar treeview.view:selected,
+.thunar iconview.view:selected,
+.thunar .sidebar treeview:selected,
+.thunar .shortcuts-pane treeview:selected,
+.thunar entry selection {
+    background-color: #59404F;
+    color: #FFFFFF;
+}
+.thunar rubberband {
+    background-color: rgba(228,186,255,0.16);
+    border: 1px solid #E4BAFF;
+}
+.thunar paned > separator,
+.thunar scrollbar { background: #251B21; }
+.thunar scrollbar slider {
+    background: #654D70;
+    border-color: transparent;
+    border-radius: 8px;
+}
+.thunar scrollbar slider:hover { background: #C9B5CF; }

@@ -29,17 +29,6 @@ require("lazy").setup({
     },
     { 'nvim-tree/nvim-web-devicons'}, 
     {
-      "nvimdev/lspsaga.nvim",
-      event = "LspAttach",
-      dependencies = {
-        "nvim-treesitter/nvim-treesitter",
-        "nvim-tree/nvim-web-devicons"
-      },
-      config = function()
-        require('plugins.lspsaga')
-      end,
-    }, 
-    {
       'neovim/nvim-lspconfig',
       config = function()
         require('plugins.lsp')
@@ -71,7 +60,6 @@ require("lazy").setup({
     { 'saadparwaiz1/cmp_luasnip' },
     {
       'nvim-telescope/telescope.nvim',
-      tag = 'v0.2.1',
       dependencies = { 'nvim-lua/plenary.nvim' },
       config = function()
         require('plugins.telescope')
@@ -89,14 +77,6 @@ require("lazy").setup({
       'windwp/nvim-ts-autotag',
       config = function()
         require('plugins.autotag')
-      end,
-    },
-    {
-      'akinsho/bufferline.nvim',
-      version = "*",
-      dependencies = 'nvim-tree/nvim-web-devicons',
-      config = function()
-        require('plugins.buffline')
       end,
     },
     { 'echasnovski/mini.nvim' },
@@ -145,15 +125,11 @@ require("lazy").setup({
         require('plugins.whichkey')
       end,
     },
-    {
-      'akinsho/toggleterm.nvim',
-      version = "*",
-      config = function()
-        require('plugins.toggleterm')
-      end,
-    },
 }, {
   rocks = {
     enabled = false,
   },
 })
+
+require('plugins.buffline')
+require('plugins.toggleterm')
